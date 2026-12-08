@@ -1,14 +1,22 @@
 [Unit]
-Description = Catalogue Service
+Description=Payment Service
 
 [Service]
-User=roboshop
-Environment=MONGO=true
+User=root
+WorkingDirectory=/app
 // highlight-start
-Environment=MONGO_URL="mongodb://mongodb.ganesh.sbs:27017/catalogue"
+Environment=CART_HOST=cart.ganesh.sbs
+Environment=CART_PORT=8080
+Environment=USER_HOST=user.ganesh.sbs
+Environment=USER_PORT=8080
+Environment=AMQP_HOST=rabbitmq.ganesh.sbs
 // highlight-end
-ExecStart=/bin/node /app/server.js
-SyslogIdentifier=catalogue
+Environment=AMQP_USER=roboshop
+Environment=AMQP_PASS=roboshop123
+
+ExecStart=/usr/local/bin/uwsgi --ini payment.ini
+ExecStop=/bin/kill -9 $MAINPID
+SyslogIdentifier=payment
 
 [Install]
 WantedBy=multi-user.target
